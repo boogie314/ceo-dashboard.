@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEO Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="dashboard-header" id="dashboard-header">
+      <div class="header-brand">
+        <div class="brand-badge">EXECUTIVE</div>
+        <h1 class="brand-title">CEO Dashboard</h1>
+      </div>
+
+      <div class="header-center">
+        <nav class="top-nav" id="top-nav">
+          <a href="#section-dashboard" class="nav-link active" id="nav-dashboard">Dashboard</a>
+          <a href="#section-goals" class="nav-link" id="nav-goals">Goals</a>
+          <a href="#section-notes" class="nav-link" id="nav-notes">Notes</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <div class="datetime-display">
+          <div class="date-text" id="live-date">-- --- ----</div>
+          <div class="time-text" id="live-time">00:00:00</div>
+        </div>
+        <button type="button" class="btn btn-outline" id="btn-new-day" title="Start a fresh day">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a9 9 0 1 0 9 9"></path>
+            <path d="M21 3v6h-6"></path>
+          </svg>
+          <span>New Day</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Motivational Quote Banner -->
+    <div class="quote-banner" id="quote-banner">
+      <span class="quote-icon">“</span>
+      <p class="quote-text" id="quote-text">Focus on the highest leverage action that moves the needle forward.</p>
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid" id="section-dashboard">
+      
+      <!-- Card 1: Today's Focus -->
+      <section class="card focus-card" id="card-focus">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-tag">PRIORITY #1</span>
+            <h2 class="card-title">Today's Focus</h2>
+          </div>
+          <span class="status-dot pulse" title="Active Focus"></span>
+        </div>
+        <div class="card-body">
+          <label for="input-focus" class="sr-only">Enter your single most critical objective for today</label>
+          <input 
+            type="text" 
+            id="input-focus" 
+            class="input-field focus-input" 
+            placeholder="What is your single most critical objective today?"
+            autocomplete="off"
+          />
+          <p class="card-helper">If only one thing gets done today, what must it be?</p>
+        </div>
+      </section>
+
+      <!-- Card 2: Top 3 Priorities -->
+      <section class="card priorities-card" id="card-priorities">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-tag">EXECUTION</span>
+            <h2 class="card-title">Top Priorities</h2>
+          </div>
+          <div class="completion-pill" id="priority-completion-badge">
+            <span id="priority-progress-text">0%</span> Complete
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="priority-progress-bar" style="width: 0%;"></div>
+          </div>
+
+          <form id="form-add-priority" class="task-input-form">
+            <input 
+              type="text" 
+              id="input-priority-name" 
+              class="input-field" 
+              placeholder="Add priority (max 3)..." 
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary" id="btn-add-priority">Add</button>
+          </form>
+
+          <p class="limit-note" id="priority-limit-note">Maximum 3 high-impact priorities per day.</p>
+
+          <ul class="priorities-list" id="priorities-list"></ul>
+        </div>
+      </section>
+
+      <!-- Card 3: Goals -->
+      <section class="card goals-card" id="section-goals">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-tag">VISION</span>
+            <h2 class="card-title">Strategic Goals</h2>
+          </div>
+          <span class="card-count" id="goals-count">0 Goals</span>
+        </div>
+
+        <div class="card-body">
+          <form id="form-add-goal" class="goal-input-form">
+            <div class="form-row">
+              <input 
+                type="text" 
+                id="input-goal-title" 
+                class="input-field" 
+                placeholder="Goal name (e.g., Launch v2.0)" 
+                required 
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-row goal-meta-inputs">
+              <div class="input-wrapper">
+                <label for="input-goal-deadline" class="input-label">Deadline</label>
+                <input 
+                  type="date" 
+                  id="input-goal-deadline" 
+                  class="input-field" 
+                  required
+                />
+              </div>
+              <div class="input-wrapper">
+                <label for="input-goal-progress" class="input-label">Progress: <span id="progress-val-label">0%</span></label>
+                <input 
+                  type="range" 
+                  id="input-goal-progress" 
+                  min="0" 
+                  max="100" 
+                  value="0" 
+                  class="range-slider"
+                />
+              </div>
+              <button type="submit" class="btn btn-primary" id="btn-add-goal">Create Goal</button>
+            </div>
+          </form>
+
+          <div class="goals-list" id="goals-list"></div>
+        </div>
+      </section>
+
+      <!-- Card 4: Money / Finances -->
+      <section class="card money-card" id="card-money">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-tag">FINANCE</span>
+            <h2 class="card-title">Cash & Capital</h2>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="balance-display" id="balance-display-box">
+            <span class="balance-label">Net Balance</span>
+            <div class="balance-amount" id="net-balance">$0.00</div>
+          </div>
+
+          <div class="finance-inputs-grid">
+            <div class="finance-field">
+              <label for="input-money-received" class="finance-label">Money Received</label>
+              <div class="money-input-wrapper income">
+                <span class="currency-symbol">$</span>
+                <input 
+                  type="number" 
+                  id="input-money-received" 
+                  class="input-field money-input" 
+                  placeholder="0.00" 
+                  step="any"
+                  min="0"
+                />
+              </div>
+            </div>
+
+            <div class="finance-field">
+              <label for="input-money-spent" class="finance-label">Money Spent</label>
+              <div class="money-input-wrapper expense">
+                <span class="currency-symbol">$</span>
+                <input 
+                  type="number" 
+                  id="input-money-spent" 
+                  class="input-field money-input" 
+                  placeholder="0.00" 
+                  step="any"
+                  min="0"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Notes -->
+      <section class="card notes-card" id="section-notes">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-tag">SCRATCHPAD</span>
+            <h2 class="card-title">Quick Notes & Ideas</h2>
+          </div>
+          <span class="save-status" id="notes-save-status">Saved</span>
+        </div>
+        <div class="card-body">
+          <label for="notes-textarea" class="sr-only">Quick notes and thoughts</label>
+          <textarea 
+            id="notes-textarea" 
+            class="notes-editor" 
+            placeholder="Write reminders, meeting takeaways, strategy thoughts, or decisions made today..."
+          ></textarea>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <p>Personal CEO Dashboard • Local Storage Active • All Data Remains On Your Device</p>
+    </footer>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
